@@ -6,14 +6,14 @@
   "author": "MartinianoLeonCorrea <correamartinianoleon@gmail.com>",
   "license": "MIT",
   "private": false,
-  "scripts": {
-    "dev": "nodemon --exec ts-node src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "start:prod": "npm run build && npm start",
-    "seed": "mikro-orm-esm seeder:run --config ./src/config/mikro-orm.config.ts",
-    "type-check": "tsc --noEmit"
-  },
+"scripts": {
+  "dev": "nodemon --exec ts-node src/index.ts",
+  "build": "tsc",
+  "start": "node dist/index.js",
+  "schema:update": "mikro-orm-esm schema:update --run --config ./src/config/mikro-orm.config.ts",
+  "seed": "mikro-orm-esm seeder:run --config ./src/config/mikro-orm.config.ts",
+  "db:setup": "npm run schema:update && npm run seed"
+},
   "devDependencies": {
     "@mikro-orm/cli": "^6.6.5",
     "@types/bcrypt": "^6.0.0",
