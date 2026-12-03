@@ -7,3 +7,5 @@ postman/*.postman_environment.json
 # Database & Secrets
 /node_modules 
 .env
+
+dist
